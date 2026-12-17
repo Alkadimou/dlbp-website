@@ -145,6 +145,10 @@ Dal 03/11/2026 (scelto nella stessa prova):
 - cuore, DNA e cellule galleggiano piano nel liquido, senza seguire il battito;
 - tolte le righe di monitor e la grana.
 
+Dal 17/12/2026:
+- tornano le righe di monitor, una ogni 2 punti dello schermo, ma schiariscono fino al 10% invece di scurire (sul nero pieno non si vedono); la grana resta tolta;
+- in home sotto il motto tornano le lettere di DNA che scorrono (`#dna-seq`, `startSequence` in `js/core/background.js`), senza nessuna parola decifrata.
+
 Le licenze chiedono di citare gli autori: i crediti sono nel footer e non vanno tolti.
 
 **I 4 colori** del motto. Nello sfondo sono luci solo Love e Peace; Drink e Breathe restano nel motto e nei flyer:
