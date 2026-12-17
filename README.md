@@ -13,7 +13,7 @@ Il pubblico vede gli eventi e si iscrive in lista. Lo staff gestisce eventi e is
 | Pagina | Per chi | Cosa fa | JavaScript |
 |---|---|---|---|
 | `index.html` | pubblico | Home con lo sfondo 3D e il motto | `js/pages/home.js` |
-| `eventi.html` | pubblico | Elenco degli eventi in programma e passati | `js/pages/home.js` |
+| `eventi.html` | pubblico | Elenco degli eventi in programma (la sezione degli eventi passati è stata tolta il 17/12/2026) | `js/pages/home.js` |
 | `event.html?id=<evento>` | pubblico | Password d'ingresso (se c'è) e iscrizione in lista; con `&c=<codice>` (link PARTECIPA dell'invito) il modulo è già compilato | `js/pages/event.js` |
 | `annulla-iscrizione.html?id=<codice>` | pubblico (link personale nelle mail di invito) | Cancella il contatto dalla rubrica `contacts` (e il suo invito in `invites`) dopo il clic su CONFERMA; fuori dai motori di ricerca | `js/pages/unsubscribe.js` |
 | `admin.html` | staff `admin` | Eventi, iscritti, email, statistiche, PR | `js/pages/admin/main.js` |
@@ -34,7 +34,7 @@ Un link con `?pr=<codice>` (per esempio `https://dlbp.art/?pr=mario`) collega l'
 ### Eventi (`eventi.html`)
 - **Prossimi eventi**: gli eventi attivi, con locandina, data, stato (ISCRIZIONI APERTE o GUESTLIST CLOSED) e link all'iscrizione. Il link mantiene `?pr=`.
   - **Capienza 0 = evento solo da vedere:** la card compare con PROSSIMAMENTE e il bottone DETTAGLI, e apre la pagina dell'evento senza modulo.
-- **Eventi passati**: gli eventi non attivi con la lista chiusa o con la data passata, segnati come ARCHIVIATO.
+- **Eventi passati**: non si mostrano più (sezione tolta il 17/12/2026). `home.js` sa ancora disegnarli se in `eventi.html` si rimette il contenitore `#past-events-grid`.
 
 ### Iscrizione (`event.html?id=<evento>`)
 - Mostra locandina, nome, data e descrizione dell'evento. Il nome compare anche nella scheda del browser.
