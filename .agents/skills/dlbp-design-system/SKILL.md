@@ -19,7 +19,7 @@ Chi cambia la palette la cambia in entrambi i file e avvisa il proprietario, che
   - pannelli `rgba(5, 5, 8, 0.8)`;
   - linee `rgba(236, 234, 244, 0.12)`;
   - testo `#eceaf4`.
-- **Nello sfondo ci sono solo due luci del motto, Love e Peace** (dal 03/11/2026), invisibili: girano attorno alla scena con un giro ogni 30 secondi e la stessa intensità, e si vedono i loro riflessi larghi e morbidi sul cromo. I modelli, tutti in cromo, galleggiano in un liquido denso che si colora solo con quelle luci: il fondo è molto scuro, non più nero pieno. Niente righe di monitor né grana. Drink e Breathe restano nel motto e nei flyer.
+- **Nello sfondo ci sono solo due luci del motto, Love e Peace** (dal 03/11/2026), invisibili: girano attorno alla scena con un giro ogni 30 secondi e la stessa intensità, e si vedono i loro riflessi larghi e morbidi sul cromo. I modelli, tutti in cromo, galleggiano in un liquido denso che si colora solo con quelle luci: il fondo è molto scuro, non più nero pieno. Dal 17/12/2026 righe di monitor sottili che schiariscono (una ogni 2 punti, fino al 10%), niente grana; in home sotto il motto scorrono lettere di DNA (A, T, C, G) senza parola decifrata. Drink e Breathe restano nel motto e nei flyer.
 
 | Parola | Nome nel codice | Colore |
 |---|---|---|

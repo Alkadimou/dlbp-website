@@ -104,10 +104,10 @@ void main(){
 }`;
 
 const POST_VERT = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
-// Passaggio finale: l'immagine ondeggia come in un liquido, leggera separazione dei colori ai bordi, vignetta
-// (righe di monitor e grana tolte il 03/11/2026)
+// Passaggio finale: l'immagine ondeggia come in un liquido, leggera separazione dei colori ai bordi, righe di monitor,
+// vignetta (la grana è tolta dal 03/11/2026)
 const POST_FRAG = `
-uniform sampler2D tDiffuse; uniform float uTime; uniform float uDim;
+uniform sampler2D tDiffuse; uniform float uTime; uniform vec2 uRes; uniform float uDim; uniform float uPx;
 varying vec2 vUv;
 void main(){
   // l'immagine ondeggia piano e in modo irregolare, come vista attraverso un liquido denso
@@ -118,6 +118,10 @@ void main(){
   vec2 fc = vUv - 0.5;
   vec2 ca = fc * 0.006;
   vec3 col = vec3(texture2D(tDiffuse, uv + ca).r, texture2D(tDiffuse, uv).g, texture2D(tDiffuse, uv - ca).b);
+  // righe di monitor (dal 17/12/2026): una ogni 2 punti dello schermo, qualunque sia la densità di pixel; non scuriscono,
+  // schiariscono fino al 10%, quindi sul nero pieno non si vedono
+  vec2 px = vUv * uRes / uPx;
+  col *= 1.0 + 0.1 * (0.5 + 0.5 * sin(px.y * 3.14159));
   col *= smoothstep(1.05, 0.3, length(fc * vec2(1.0, 1.15)) * 1.25);
   col *= uDim;
   gl_FragColor = vec4(col, 1.0);
@@ -495,7 +499,7 @@ function createView(THREE, host) {
     let rt = makeTarget();
     const post = new THREE.ShaderMaterial({
         vertexShader: POST_VERT, fragmentShader: POST_FRAG, depthTest: false, depthWrite: false,
-        uniforms: { tDiffuse: { value: rt.texture }, uTime: { value: 0 }, uDim: { value: dim } }
+        uniforms: { tDiffuse: { value: rt.texture }, uTime: { value: 0 }, uRes: { value: new THREE.Vector2(4, 4) }, uDim: { value: dim }, uPx: { value: dpr } }
     });
     const postScene = new THREE.Scene();
     postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), post));
@@ -532,6 +536,8 @@ function createView(THREE, host) {
         if (!w || !h) return;
         renderer.setSize(w, h, false);
         rt.setSize(Math.round(w * dpr), Math.round(h * dpr));
+        post.uniforms.uRes.value.set(w * dpr, h * dpr);
+        post.uniforms.uPx.value = dpr;
         camera.aspect = w / h;
         const landscape = w > h;
         drops.position.set(0, landscape ? 0 : 0.4, 0);
@@ -649,8 +655,23 @@ function createView(THREE, host) {
     return view;
 }
 
+// Lettere di DNA che scorrono sotto il motto (solo dove c'è #dna-seq), senza nessuna parola decifrata (dal 17/12/2026)
+function startSequence(el) {
+    const BASES = 'ATCG', LEN = 26;
+    const seq = Array.from({ length: LEN }, () => BASES[(Math.random() * 4) | 0]);
+    function tick() {
+        seq.shift();
+        seq.push(BASES[(Math.random() * 4) | 0]);
+        el.textContent = seq.join(' ');
+    }
+    tick();
+    if (!reduce) setInterval(() => { if (!document.hidden) tick(); }, 110);
+}
+
 async function init() {
     const hosts = document.querySelectorAll('.site-background');
+    const seqEl = document.getElementById('dna-seq');
+    if (seqEl) startSequence(seqEl);
     if (!hosts.length) return;
 
     let THREE;
