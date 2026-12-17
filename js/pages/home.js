@@ -69,7 +69,7 @@ async function loadEvents() {
         }
 
         if (querySnapshot.empty) {
-            eventsGrid.innerHTML = '<div class="no-events">NESSUN EVENTO IN PROGRAMMA</div>';
+            eventsGrid.innerHTML = '<div class="no-events">NUOVE DATE IN ARRIVO</div>';
             return;
         }
 
@@ -103,7 +103,7 @@ async function loadEvents() {
         });
 
         if (activeEvents.length === 0) {
-            eventsGrid.innerHTML = '<div class="no-events">NESSUN EVENTO IN PROGRAMMA</div>';
+            eventsGrid.innerHTML = '<div class="no-events">NUOVE DATE IN ARRIVO</div>';
         } else {
             // Render upcoming active events
             const activeFragment = document.createDocumentFragment();

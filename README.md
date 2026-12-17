@@ -33,6 +33,7 @@ Un link con `?pr=<codice>` (per esempio `https://dlbp.art/?pr=mario`) collega l'
 
 ### Eventi (`eventi.html`)
 - **Prossimi eventi**: gli eventi attivi, con locandina, data, stato (ISCRIZIONI APERTE o GUESTLIST CLOSED) e link all'iscrizione. Il link mantiene `?pr=`.
+  - Senza eventi attivi compare la scritta NUOVE DATE IN ARRIVO.
   - **Capienza 0 = evento solo da vedere:** la card compare con PROSSIMAMENTE e il bottone DETTAGLI, e apre la pagina dell'evento senza modulo.
 - **Eventi passati**: non si mostrano più (sezione tolta il 17/12/2026). `home.js` sa ancora disegnarli se in `eventi.html` si rimette il contenitore `#past-events-grid`.
 
