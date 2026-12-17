@@ -244,7 +244,7 @@ const LEFT = {
 };
 
 // Cuore e cellule lontane (solo in home, data-heart): composizione approvata nella prova del 21/10/2026
-const HEART_SCALE = 7.5;
+const HEART_SCALE = 6.5; // dal 17/12/2026 un po' più piccolo (prima 7.5)
 const FAR_SCALE = 2.6;
 // cellule lontane: punti dello schermo [x, y da -1 a 1, distanza dalla camera, grandezza]
 const FAR = {
